@@ -2,7 +2,7 @@ use std::fmt;
 
 use uuid::Uuid;
 
-use crate::task::model::Task;
+use crate::task::Task;
 
 #[derive(Debug)]
 pub struct TaskManager {
@@ -19,7 +19,7 @@ impl TaskManager {
     }
 
     pub fn print(&self) {
-        self.list.iter().for_each(|t| println!("{t}"));
+        self.list.iter().enumerate().for_each(|(i, t)| println!("{i}:{t}"));
     }
 
     pub fn mark_as_completed(&mut self, id: Uuid) {
