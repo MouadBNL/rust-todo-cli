@@ -10,7 +10,7 @@ use uuid::Uuid;
 
 use crate::task::Task;
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, Default)]
 pub struct TaskManager {
     list: Vec<Task>,
 }
