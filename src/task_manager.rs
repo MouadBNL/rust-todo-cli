@@ -43,7 +43,7 @@ impl TaskManager {
         };
 
         let buff = serde_json::to_string(self).expect("Could not serilize the TaskManager");
-        match file.write(buff.as_bytes()) {
+        match file.write_all(buff.as_bytes()) {
             Ok(_) => println!("Tasks synced!"),
             Err(why) => panic!("Could not write to file: {}", why),
         }
