@@ -12,7 +12,7 @@ use crate::task::Task;
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct TaskManager {
-    pub list: Vec<Task>,
+    list: Vec<Task>,
 }
 
 impl TaskManager {
@@ -64,6 +64,10 @@ impl TaskManager {
         if let Some(task) = self.list.iter_mut().find(|t| t.id == id) {
             task.mark_as_completed()
         }
+    }
+
+    pub fn get_mut_by_idx(&mut self, idx: usize) -> Option<&mut Task> {
+        self.list.get_mut(idx)
     }
 }
 

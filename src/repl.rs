@@ -64,7 +64,7 @@ impl<'a> TaskRepl<'a> {
             Ok(i) => i,
             Err(_) => panic!("Error parsing input"),
         };
-        match self.manager.list.get_mut(idx) {
+        match self.manager.get_mut_by_idx(idx) {
             Some(task) => task.mark_as_completed(),
             None => println!("Invalide index"),
         }
