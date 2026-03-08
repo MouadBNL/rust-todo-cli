@@ -20,8 +20,7 @@ impl TaskManager {
         TaskManager { list: Vec::new() }
     }
 
-    pub fn load(path: &str) -> Self {
-        let path = Path::new(path);
+    pub fn load(path: impl AsRef<Path>) -> Self {
         let mut file = match File::open(path) {
             Err(_) => return TaskManager::new(),
             Ok(file) => file,
@@ -37,20 +36,17 @@ impl TaskManager {
         }
     }
 
-    pub fn sync(&self,path: &str) {
-        let path = Path::new(path);
-        let display = path.display();
+    pub fn sync(&self, path: impl AsRef<Path>) {
         let mut file = match File::create(path) {
-            Err(why) => panic!("Could not open file {}: {}", display, why),
+            Err(why) => panic!("Could not open file: {}", why),
             Ok(file) => file,
         };
 
         let buff = serde_json::to_string(self).expect("Could not serilize the TaskManager");
         match file.write(buff.as_bytes()) {
             Ok(_) => println!("Tasks synced!"),
-            Err(why) => panic!("Could not write to file: {}", why)
+            Err(why) => panic!("Could not write to file: {}", why),
         }
-
     }
 
     pub fn add_task(&mut self, task: Task) {
