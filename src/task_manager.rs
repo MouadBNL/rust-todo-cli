@@ -1,10 +1,16 @@
-use std::fmt;
+use std::{
+    fmt,
+    fs::File,
+    io::{Read, Write},
+    path::Path,
+};
 
+use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
 use crate::task::Task;
 
-#[derive(Debug)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct TaskManager {
     pub list: Vec<Task>,
 }
@@ -14,12 +20,48 @@ impl TaskManager {
         TaskManager { list: Vec::new() }
     }
 
+    pub fn load(path: &str) -> Self {
+        let path = Path::new(path);
+        let mut file = match File::open(path) {
+            Err(_) => return TaskManager::new(),
+            Ok(file) => file,
+        };
+
+        let mut buff = String::new();
+        match file.read_to_string(&mut buff) {
+            Ok(_) => serde_json::from_str(buff.as_str()).expect("Error parsing the file"),
+            Err(_) => {
+                eprintln!("Error reading file content");
+                TaskManager::new()
+            }
+        }
+    }
+
+    pub fn sync(&self,path: &str) {
+        let path = Path::new(path);
+        let display = path.display();
+        let mut file = match File::create(path) {
+            Err(why) => panic!("Could not open file {}: {}", display, why),
+            Ok(file) => file,
+        };
+
+        let buff = serde_json::to_string(self).expect("Could not serilize the TaskManager");
+        match file.write(buff.as_bytes()) {
+            Ok(_) => println!("Tasks synced!"),
+            Err(why) => panic!("Could not write to file: {}", why)
+        }
+
+    }
+
     pub fn add_task(&mut self, task: Task) {
         self.list.push(task);
     }
 
     pub fn print(&self) {
-        self.list.iter().enumerate().for_each(|(i, t)| println!("{i}:{t}"));
+        self.list
+            .iter()
+            .enumerate()
+            .for_each(|(i, t)| println!("{i}:{t}"));
     }
 
     pub fn mark_as_completed(&mut self, id: Uuid) {

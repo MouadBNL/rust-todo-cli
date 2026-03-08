@@ -1,9 +1,10 @@
 use std::fmt;
 
 use chrono::{DateTime, Local};
+use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
-#[derive(Debug)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct Task {
     pub id: Uuid,
     pub name: String,

@@ -5,8 +5,8 @@ use std::{
 
 use crate::{task::Task, task_manager::TaskManager};
 
-pub struct TaskRepl {
-    manager: TaskManager,
+pub struct TaskRepl<'a> {
+    manager: &'a mut TaskManager,
 }
 
 trait Repl {
@@ -17,8 +17,8 @@ trait Repl {
     fn clear(&self);
 }
 
-impl TaskRepl {
-    pub fn new(manager: TaskManager) -> Self {
+impl<'a> TaskRepl<'a> {
+    pub fn new(manager: &'a mut TaskManager) -> Self {
         TaskRepl { manager }
     }
 
@@ -45,6 +45,7 @@ impl TaskRepl {
         };
         self.start();
     }
+
     fn add_task(&mut self) {
         print!("Enter Task Name: ");
         let _ = io::stdout().flush();
@@ -71,7 +72,7 @@ impl TaskRepl {
     }
 }
 
-impl Repl for TaskRepl {
+impl<'a> Repl for TaskRepl<'a> {
     fn menu(&self) {
         println!("Welcome to TaskRepl");
         println!("1: Add a new task");

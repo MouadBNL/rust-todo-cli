@@ -14,13 +14,12 @@ mod task_manager;
 
 fn main() {
     let args = Args::parse();
-    let mut manager = TaskManager::new();
-    manager.add_task("Task 1".into());
-    manager.add_task("Task 2".into());
+    let path = "tasks.json";
+    let mut manager = TaskManager::load(path);
 
     match args.commands {
         TodoCommands::Repl => {
-            let mut repl = repl::TaskRepl::new(manager);
+            let mut repl = repl::TaskRepl::new(&mut manager);
 
             repl.start();
         }
@@ -38,4 +37,7 @@ fn main() {
             }
         }
     }
+
+
+    manager.sync(path);
 }
