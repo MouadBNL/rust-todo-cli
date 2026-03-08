@@ -23,27 +23,26 @@ impl<'a> TaskRepl<'a> {
     }
 
     pub fn start(&mut self) {
-        self.clear();
-        self.list_tasks();
-        println!("\n\n");
-        self.menu();
-        match self.read::<u8>() {
-            Ok(1) => {
-                self.add_task();
-            }
-            Ok(2) => {
-                self.mark_task_as_completed();
-            }
-            Ok(0) => {
-                return;
-            }
-            _ => {
-                self.clear();
-                println!("Please enter a valide menu option");
-                self.start();
-            }
-        };
-        self.start();
+        loop {
+            self.clear();
+            self.list_tasks();
+            println!("\n\n");
+            self.menu();
+            match self.read::<u8>() {
+                Ok(1) => {
+                    self.add_task();
+                }
+                Ok(2) => {
+                    self.mark_task_as_completed();
+                }
+                Ok(0) => {
+                    break;
+                }
+                _ => {
+                    println!("Please enter a valide menu option");
+                }
+            };
+        }
     }
 
     fn add_task(&mut self) {
