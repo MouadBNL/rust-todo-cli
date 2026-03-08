@@ -47,7 +47,7 @@ impl<'a> TaskRepl<'a> {
 
     fn add_task(&mut self) {
         print!("Enter Task Name: ");
-        let _ = io::stdout().flush();
+        io::stdout().flush().unwrap();
         let name: String = match self.read() {
             Ok(v) => v,
             Err(_) => panic!("Error parsing input"),
@@ -59,7 +59,7 @@ impl<'a> TaskRepl<'a> {
     }
     fn mark_task_as_completed(&mut self) {
         print!("Enter task index: ");
-        let _ = io::stdout().flush();
+        io::stdout().flush().unwrap();
         let idx: usize = match self.read() {
             Ok(i) => i,
             Err(_) => panic!("Error parsing input"),
