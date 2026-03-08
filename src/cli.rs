@@ -1,4 +1,5 @@
 use clap::{Parser, Subcommand};
+use uuid::Uuid;
 
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
@@ -18,6 +19,6 @@ pub enum TodoCommands {
     List,
     Done {
         #[arg(short, long)]
-        id: String,
+        id: Uuid,
     }
 }

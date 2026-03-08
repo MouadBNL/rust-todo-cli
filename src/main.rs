@@ -1,7 +1,4 @@
-use std::str::FromStr;
-
 use clap::Parser;
-use uuid::Uuid;
 
 use crate::cli::{Args, TodoCommands};
 use crate::task::Task;
@@ -30,14 +27,9 @@ fn main() {
             manager.print();
         }
         TodoCommands::Done { id } => {
-            if let Ok(uuid) = Uuid::from_str(id.as_str()) {
-                manager.mark_as_completed(uuid);
-            } else {
-                println!("Invalid UUID given");
-            }
+            manager.mark_as_completed(id);
         }
     }
-
 
     manager.sync(path);
 }
